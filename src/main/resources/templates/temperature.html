@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        /* Same CSS as length.html */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #dc3545;
+        }
+        button {
+            background: #dc3545;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background: #c82333;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e7f3ff;
+            border-radius: 6px;
+            text-align: center;
+            border-left: 4px solid #dc3545;
+        }
+        .result strong {
+            font-size: 18px;
+            color: #dc3545;
+        }
+        .error {
+            color: #dc3545;
+            text-align: center;
+            padding: 10px;
+            background: #f8d7da;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌡️ Temperature Converter</h1>
+
+    <form method="post" th:action="@{/temperature}">
+        <div class="form-group">
+            <label for="value">Value:</label>
+            <input type="number" id="value" name="value" step="any" required
+                   th:value="${originalValue ?: ''}" placeholder="Enter temperature">
+        </div>
+
+        <div class="form-group">
+            <label for="fromUnit">From Unit:</label>
+            <select id="fromUnit" name="fromUnit" required>
+                <option value="celsius" th:selected="${fromUnit == 'celsius'}">Celsius</option>
+                <option value="fahrenheit" th:selected="${fromUnit == 'fahrenheit'}">Fahrenheit</option>
+                <option value="kelvin" th:selected="${fromUnit == 'kelvin'}">Kelvin</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="toUnit">To Unit:</label>
+            <select id="toUnit" name="toUnit" required>
+                <option value="celsius" th:selected="${toUnit == 'celsius'}">Celsius</option>
+                <option value="fahrenheit" th:selected="${toUnit == 'fahrenheit'}">Fahrenheit</option>
+                <option value="kelvin" th:selected="${toUnit == 'kelvin'}">Kelvin</option>
+            </select>
+        </div>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    <div th:if="${converted}" class="result">
+        <strong th:text="${#numbers.formatDecimal(originalValue, 1, 2) + ' ' + fromUnit + ' = ' + #numbers.formatDecimal(result, 1, 2) + ' ' + toUnit}"></strong>
+    </div>
+
+    <a href="/" class="back-link">← Back to Home</a>
+</div>
+</body>
+</html>
